@@ -1,6 +1,8 @@
 function SearchBar({ search, setSearch, handleSearch }) {
   return (
-    <section className="max-w-5xl mx-auto px-6 -mt-20 relative z-20">
+    <section
+      id="search"
+      className="max-w-5xl mx-auto px-6 -mt-20 relative z-20">
 
       <form
         onSubmit={handleSearch}

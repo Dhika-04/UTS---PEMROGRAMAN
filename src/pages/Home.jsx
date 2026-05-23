@@ -22,6 +22,7 @@ function Home() {
   const [search, setSearch] = useState("");
   const [selectedMovie, setSelectedMovie] = useState(null);
   const [error, setError] = useState("");
+  const [selectedGenre, setSelectedGenre] = useState(null);
 
   const getTrendingMovies = async () => {
 
@@ -74,6 +75,7 @@ function Home() {
   };
 
   const handleGenre = async (genreId) => {
+     setSelectedGenre(genreId);
 
     try {
 
@@ -108,7 +110,10 @@ function Home() {
           handleSearch={handleSearch}
         />
 
-        <GenreFilter onSelectGenre={handleGenre} />
+        <GenreFilter
+          onSelectGenre={handleGenre}
+          selectedGenre={selectedGenre}
+        />
 
         {loading ? (
           <Loading />
@@ -117,13 +122,26 @@ function Home() {
             {error}
           </p>
         ) : movies.length === 0 ? (
-          <p className="text-center py-20">
-            No movies found.
-          </p>
+          <div className="text-center py-20">
+
+              <h2 className="text-3xl font-bold mb-4">
+                🎬 Movie Not Found
+              </h2>
+
+              <p className="text-gray-400">
+                Try searching with another keyword.
+              </p>
+
+            </div>
         ) : (
           <MovieList
             movies={movies}
             onMovieClick={setSelectedMovie}
+            title={
+              search
+                ? `Search Results for "${search}"`
+                : "🔥 Trending Movies"
+            }
           />
         )}
 

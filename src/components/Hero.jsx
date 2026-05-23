@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 function Hero() {
   return (
     <section
+      id="home"
       className="h-screen bg-cover bg-center relative overflow-hidden"
       style={{
         backgroundImage:

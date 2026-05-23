@@ -17,21 +17,33 @@ function Navbar() {
 
         <ul className="hidden md:flex gap-8 text-gray-300">
 
-          <li className="hover:text-red-500 transition-all duration-300 cursor-pointer">
-            Home
-          </li>
+            <a
+              href="#home"
+              className="hover:text-red-500 transition-all duration-300 cursor-pointer"
+            >
+              Home
+            </a>
 
-          <li className="hover:text-red-500 transition-all duration-300 cursor-pointer">
-            Trending
-          </li>
+            <a
+              href="#trending"
+              className="hover:text-red-500 transition-all duration-300 cursor-pointer"
+            >
+              Trending
+            </a>
 
-          <li className="hover:text-red-500 transition-all duration-300 cursor-pointer">
-            Genres
-          </li>
+            <a
+              href="#genres"
+              className="hover:text-red-500 transition-all duration-300 cursor-pointer"
+            >
+              Genres
+            </a>
 
-          <li className="hover:text-red-500 transition-all duration-300 cursor-pointer">
-            Search
-          </li>
+            <a
+              href="#search"
+              className="hover:text-red-500 transition-all duration-300 cursor-pointer"
+            >
+              Search
+            </a>
 
         </ul>
 

@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+
 function MovieModal({ movie, onClose }) {
 
   if (!movie) return null;
@@ -5,7 +7,12 @@ function MovieModal({ movie, onClose }) {
   return (
     <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-6">
 
-      <div className="bg-zinc-900 max-w-4xl w-full rounded-2xl overflow-hidden relative">
+      <motion.div
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.3 }}
+          className="bg-zinc-900 max-w-4xl w-full rounded-2xl overflow-hidden relative"
+        >
 
         <button
           onClick={onClose}
@@ -48,7 +55,7 @@ function MovieModal({ movie, onClose }) {
 
         </div>
 
-      </div>
+      </motion.div>
 
     </div>
   );

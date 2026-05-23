@@ -6,9 +6,11 @@ const genres = [
   { id: 878, name: "Sci-Fi" },
 ];
 
-function GenreFilter({ onSelectGenre }) {
+function GenreFilter({onSelectGenre, selectedGenre,}) {
   return (
-    <section className="max-w-7xl mx-auto px-6 py-10">
+    <section
+      id="genres"
+      className="max-w-7xl mx-auto px-6 py-10">
 
       <div className="flex flex-wrap gap-4">
 
@@ -16,7 +18,10 @@ function GenreFilter({ onSelectGenre }) {
           <button
             key={genre.id}
             onClick={() => onSelectGenre(genre.id)}
-            className="bg-zinc-800 hover:bg-red-600 transition-all duration-300 px-5 py-2 rounded-full"
+            className={`px-5 py-2 rounded-full transition-all duration-300 ${selectedGenre === genre.id
+                ? "bg-red-600"
+                : "bg-zinc-800 hover:bg-red-600"
+            }`}
           >
             {genre.name}
           </button>
